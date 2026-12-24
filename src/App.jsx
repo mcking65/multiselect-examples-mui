@@ -1,5 +1,6 @@
 import ChipSelect from './examples/ChipSelect.jsx'
 import DefaultSelect from './examples/DefaultSelect.jsx'
+import { getAppUrl } from './navigation.js'
 
 function IndexPage() {
   return (
@@ -12,10 +13,12 @@ function IndexPage() {
       <nav aria-label="Examples">
         <ul>
           <li>
-            <a href="/?example=default">Default MUI multiple Select</a>
+            <a href={getAppUrl('default')}>Default MUI multiple Select</a>
           </li>
           <li>
-            <a href="/?example=chips">Customized MUI multiple Select with Chips</a>
+            <a href={getAppUrl('chips')}>
+              Customized MUI multiple Select with Chips
+            </a>
           </li>
         </ul>
       </nav>

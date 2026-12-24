@@ -15,11 +15,12 @@ issue 9391: https://github.com/microsoft/react-native-windows/issues/9391
 - Material UI 9.6.0
 - Emotion React 11.14.0
 - Emotion Styled 11.14.1
-- Vite 8.4.5
+- Vite 8.4.6
 
 ## Prerequisites
 
-- Node.js 20.19 or newer
+- Node.js 20.19.0 or newer within Node.js 20, or Node.js 22.12.0 or newer
+  (Vite requires `^20.19.0 || >=22.12.0`)
 - npm
 - Visual Studio Code (for local development)
 
@@ -125,7 +126,68 @@ To reproduce an example in CodePen:
    React/Material UI CodePen setup.
 3. Copy the shared labels from `src/data/labels.js`.
 4. Copy the contents of the selected example component.
-5. Use the example component as the rendered React root.
+5. Add the following CSS to the CodePen CSS panel:
+
+```css
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2933;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.page {
+  width: 760px;
+  max-width: calc(100% - 40px);
+  margin: 48px auto;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.example-navigation {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.description,
+.page > p {
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.select-control {
+  width: 100%;
+}
+
+.chip-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+```
+
+6. Render the example component as the React root, or replace its imports of
+   `issueLabels` with the label array shown above.
+
+The default example needs the complete page and select CSS above but does not
+need `.chip-values`. The chips example requires all of the CSS, particularly
+`.chip-values`, to separate each MUI Chip by CSS spacing.
 
 The example should remain free of custom ARIA attributes and other
 accessibility workarounds.

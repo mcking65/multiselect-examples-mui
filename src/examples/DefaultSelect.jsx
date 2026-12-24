@@ -14,6 +14,10 @@ export default function DefaultSelect() {
 
   return (
     <main className="page">
+      <nav aria-label="Example navigation" className="example-navigation">
+        <a href="/">Index</a>
+        <a href="/?example=chips">View the Chips example</a>
+      </nav>
       <h1>Default MUI Multiple Select</h1>
       <p className="description">
         This example uses MUI&apos;s standard multiple Select and its default

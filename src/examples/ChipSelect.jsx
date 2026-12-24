@@ -16,6 +16,10 @@ export default function ChipSelect() {
 
   return (
     <main className="page">
+      <nav aria-label="Example navigation" className="example-navigation">
+        <a href="/">Index</a>
+        <a href="/?example=default">View the Default example</a>
+      </nav>
       <h1>Customized MUI Multiple Select with Chips</h1>
       <p className="description">
         This example uses MUI&apos;s multiple Select with renderValue to display

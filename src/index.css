@@ -28,6 +28,12 @@ h1 {
   line-height: 1.2;
 }
 
+.example-navigation {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
 .description,
 .page > p {
   margin: 0 0 24px;

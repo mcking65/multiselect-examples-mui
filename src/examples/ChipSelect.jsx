@@ -6,6 +6,7 @@ import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 import { issueLabels } from '../data/labels'
+import { getAppUrl } from '../navigation.js'
 
 export default function ChipSelect() {
   const [selected, setSelected] = useState(issueLabels)
@@ -17,8 +18,8 @@ export default function ChipSelect() {
   return (
     <main className="page">
       <nav aria-label="Example navigation" className="example-navigation">
-        <a href="/">Index</a>
-        <a href="/?example=default">View the Default example</a>
+        <a href={getAppUrl()}>Index</a>
+        <a href={getAppUrl('default')}>View the Default example</a>
       </nav>
       <h1>Customized MUI Multiple Select with Chips</h1>
       <p className="description">

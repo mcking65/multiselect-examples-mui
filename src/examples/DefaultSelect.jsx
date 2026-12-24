@@ -4,6 +4,7 @@ import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 import { issueLabels } from '../data/labels'
+import { getAppUrl } from '../navigation.js'
 
 export default function DefaultSelect() {
   const [selected, setSelected] = useState(issueLabels)
@@ -15,8 +16,8 @@ export default function DefaultSelect() {
   return (
     <main className="page">
       <nav aria-label="Example navigation" className="example-navigation">
-        <a href="/">Index</a>
-        <a href="/?example=chips">View the Chips example</a>
+        <a href={getAppUrl()}>Index</a>
+        <a href={getAppUrl('chips')}>View the Chips example</a>
       </nav>
       <h1>Default MUI Multiple Select</h1>
       <p className="description">

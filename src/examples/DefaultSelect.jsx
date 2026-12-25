@@ -16,7 +16,7 @@ export default function DefaultSelect() {
   return (
     <main className="page">
       <nav aria-label="Example navigation" className="example-navigation">
-        <a href={getAppUrl()}>Index</a>
+        <a href={getAppUrl()}>Example Index</a>
         <a href={getAppUrl('chips')}>View the Chips example</a>
       </nav>
       <h1>Default MUI Multiple Select</h1>

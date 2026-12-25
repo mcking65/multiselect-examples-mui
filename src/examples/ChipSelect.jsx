@@ -18,7 +18,7 @@ export default function ChipSelect() {
   return (
     <main className="page">
       <nav aria-label="Example navigation" className="example-navigation">
-        <a href={getAppUrl()}>Index</a>
+        <a href={getAppUrl()}>Example Index</a>
         <a href={getAppUrl('default')}>View the Default example</a>
       </nav>
       <h1>Customized MUI Multiple Select with Chips</h1>

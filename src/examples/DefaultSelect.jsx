@@ -14,33 +14,35 @@ export default function DefaultSelect() {
   }, [])
 
   return (
-    <main className="page">
+    <div className="page">
       <nav aria-label="Example navigation" className="example-navigation">
         <a href={getAppUrl()}>Example Index</a>
         <a href={getAppUrl('chips')}>View the Chips example</a>
       </nav>
-      <h1>Default MUI Multiple Select</h1>
-      <p className="description">
-        This example uses MUI&apos;s standard multiple Select and its default
-        comma-separated rendering of selected values.
-      </p>
-      <FormControl className="select-control">
-        <InputLabel id="default-label">Issue labels</InputLabel>
-        <Select
-          labelId="default-label"
-          id="default-select"
-          multiple
-          value={selected}
-          label="Issue labels"
-          onChange={(event) => setSelected(event.target.value)}
-        >
-          {issueLabels.map((label) => (
-            <MenuItem key={label} value={label}>
-              {label}
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-    </main>
+      <main>
+        <h1>Default MUI Multiple Select</h1>
+        <p className="description">
+          This example uses MUI&apos;s standard multiple Select and its default
+          comma-separated rendering of selected values.
+        </p>
+        <FormControl className="select-control">
+          <InputLabel id="default-label">Issue labels</InputLabel>
+          <Select
+            labelId="default-label"
+            id="default-select"
+            multiple
+            value={selected}
+            label="Issue labels"
+            onChange={(event) => setSelected(event.target.value)}
+          >
+            {issueLabels.map((label) => (
+              <MenuItem key={label} value={label}>
+                {label}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </main>
+    </div>
   )
 }

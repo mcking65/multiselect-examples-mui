@@ -3,6 +3,7 @@ import FormControl from '@mui/material/FormControl'
 import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
+import DescriptionDisclosure from '../DescriptionDisclosure.jsx'
 import { issueLabels } from '../data/labels'
 import { getAppUrl } from '../navigation.js'
 
@@ -15,16 +16,19 @@ export default function DefaultSelect() {
 
   return (
     <div className="page">
-      <nav aria-label="Example navigation" className="example-navigation">
+      <nav aria-label="Multi-select Examples" className="example-navigation">
         <a href={getAppUrl()}>Example Index</a>
-        <a href={getAppUrl('chips')}>View the Chips example</a>
+        <a href={getAppUrl('chips')}>Chips example</a>
       </nav>
       <main>
         <h1>Default MUI Multiple Select</h1>
-        <p className="description">
-          This example uses MUI&apos;s standard multiple Select and its default
-          comma-separated rendering of selected values.
-        </p>
+        <DescriptionDisclosure>
+          <p>
+            This example uses MUI&apos;s standard multiple Select and its
+            default comma-separated rendering of selected values.
+          </p>
+        </DescriptionDisclosure>
+        <h2>Example</h2>
         <FormControl className="select-control">
           <InputLabel id="default-label">Issue labels</InputLabel>
           <Select

@@ -28,6 +28,58 @@ h1 {
   line-height: 1.2;
 }
 
+h2 {
+  margin: 24px 0 16px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.disclosure-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.disclosure-button::before {
+  content: '';
+  width: 0;
+  height: 0;
+  flex-shrink: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid currentColor;
+  transform: rotate(0deg);
+  transition: transform 150ms ease;
+}
+
+.disclosure-button[aria-expanded='true']::before {
+  transform: rotate(90deg);
+}
+
+.disclosure-button:hover {
+  background: #f1f5f9;
+}
+
+.disclosure-button:focus-visible {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-button::before {
+    transition: none;
+  }
+}
+
 .example-navigation {
   display: flex;
   gap: 16px;
@@ -38,6 +90,14 @@ h1 {
 .page > p {
   margin: 0 0 24px;
   line-height: 1.5;
+}
+
+.description > p {
+  margin: 0;
+}
+
+.description > p + p {
+  margin-top: 12px;
 }
 
 .select-control {

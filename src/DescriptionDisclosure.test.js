@@ -11,7 +11,7 @@ let DescriptionDisclosure
 
 before(async () => {
   server = await createServer({
-    server: { middlewareMode: true },
+    server: { middlewareMode: true, hmr: false },
     appType: 'custom',
     logLevel: 'error',
   })
@@ -76,6 +76,19 @@ function assertExamplePageStructure(html, expectedTitle, expectedText) {
     -1,
     'Expected h2 "Example" after the h2 "Description" heading',
   )
+
+  const sourceCodeHeadingPosition = headings.findIndex(
+    ([level, text], index) =>
+      index > exampleHeadingPosition && level === 'h2' && text === 'Source code',
+  )
+  assert.notEqual(
+    sourceCodeHeadingPosition,
+    -1,
+    'Expected h2 "Source code" after the h2 "Example" heading',
+  )
+
+  const sourceCodeHeadingIndex = html.indexOf('<h2>Source code</h2>')
+  assert.ok(selectControlIndex < sourceCodeHeadingIndex)
 }
 
 describe('example page description disclosures', () => {

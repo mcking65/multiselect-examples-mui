@@ -1,17 +1,11 @@
-import { useEffect, useState } from 'react'
-import Box from '@mui/material/Box'
-import Chip from '@mui/material/Chip'
-import FormControl from '@mui/material/FormControl'
-import InputLabel from '@mui/material/InputLabel'
-import MenuItem from '@mui/material/MenuItem'
-import Select from '@mui/material/Select'
+import { useEffect } from 'react'
 import DescriptionDisclosure from '../DescriptionDisclosure.jsx'
-import { issueLabels } from '../data/labels'
+import ExampleSandpack from '../ExampleSandpack.jsx'
 import { getAppUrl } from '../navigation.js'
+import ChipSelectExample from './ChipSelectExample.jsx'
+import chipSelectSource from './ChipSelectExample.jsx?raw'
 
 export default function ChipSelect() {
-  const [selected, setSelected] = useState(issueLabels)
-
   useEffect(() => {
     document.title = 'MUI Multi-Select with Chips Example'
   }, [])
@@ -31,30 +25,12 @@ export default function ChipSelect() {
           </p>
         </DescriptionDisclosure>
         <h2>Example</h2>
-        <FormControl className="select-control">
-          <InputLabel id="chips-label">Issue labels</InputLabel>
-          <Select
-            labelId="chips-label"
-            id="chips-select"
-            multiple
-            value={selected}
-            label="Issue labels"
-            onChange={(event) => setSelected(event.target.value)}
-            renderValue={(values) => (
-              <Box className="chip-values">
-                {values.map((value) => (
-                  <Chip key={value} label={value} />
-                ))}
-              </Box>
-            )}
-          >
-            {issueLabels.map((label) => (
-              <MenuItem key={label} value={label}>
-                {label}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
+        <ChipSelectExample />
+        <h2>Source code</h2>
+        <ExampleSandpack
+          filePath="/examples/ChipSelectExample.jsx"
+          sourceCode={chipSelectSource}
+        />
       </main>
     </div>
   )

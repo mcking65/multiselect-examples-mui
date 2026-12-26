@@ -109,3 +109,43 @@ h2 {
   flex-wrap: wrap;
   gap: 6px;
 }
+
+.sandpack-section {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.sandpack-section .sp-wrapper {
+  width: 100%;
+}
+
+.sandpack-section .sp-layout {
+  flex-direction: column;
+  width: 100%;
+}
+
+.sandpack-section .sp-layout > .sp-stack {
+  flex: none;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+
+.sandpack-section .sp-code-editor {
+  height: 380px;
+}
+
+.sandpack-section .sp-layout > .sp-preview {
+  height: 360px;
+}
+
+.sandpack-section .sp-preview-container,
+.sandpack-section .sp-preview-iframe {
+  min-height: 240px;
+}
+
+@media (max-width: 480px) {
+  .sandpack-section .sp-code-editor {
+    height: 300px;
+  }
+}

@@ -11,7 +11,7 @@ let DescriptionDisclosure
 
 before(async () => {
   server = await createServer({
-    server: { middlewareMode: true, hmr: false },
+    server: { middlewareMode: true, ws: false },
     appType: 'custom',
     logLevel: 'error',
   })

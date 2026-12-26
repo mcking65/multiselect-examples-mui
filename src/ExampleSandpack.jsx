@@ -1,3 +1,4 @@
+import { Component } from 'react'
 import {
   SandpackCodeEditor,
   SandpackLayout,
@@ -7,6 +8,27 @@ import {
 import packageJson from '../package.json'
 import labelsSource from './data/labels.js?raw'
 import indexCssSource from './index.css?raw'
+
+export class SandpackErrorBoundary extends Component {
+  state = { hasError: false }
+
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <p className="sandpack-error" role="alert">
+          The interactive code editor could not be loaded. The example above is
+          still available to use.
+        </p>
+      )
+    }
+
+    return this.props.children
+  }
+}
 
 const sandpackDependencies = {
   react: packageJson.dependencies.react,
@@ -56,33 +78,35 @@ export default function App() {
 
   return (
     <div className="sandpack-section">
-      <SandpackProvider
-        template="react"
-        theme="light"
-        files={files}
-        customSetup={{ dependencies: sandpackDependencies }}
-        options={{
-          visibleFiles: [filePath, '/data/labels.js', '/styles.css'],
-          activeFile: filePath,
-          autorun: true,
-          autoReload: true,
-          recompileMode: 'delayed',
-          recompileDelay: 300,
-        }}
-      >
-        <SandpackLayout>
-          <SandpackCodeEditor
-            showTabs
-            showLineNumbers
-            showInlineErrors
-            wrapContent
-          />
-          <SandpackPreview
-            showOpenInCodeSandbox={false}
-            showRefreshButton
-          />
-        </SandpackLayout>
-      </SandpackProvider>
+      <SandpackErrorBoundary>
+        <SandpackProvider
+          template="react"
+          theme="light"
+          files={files}
+          customSetup={{ dependencies: sandpackDependencies }}
+          options={{
+            visibleFiles: [filePath, '/data/labels.js', '/styles.css'],
+            activeFile: filePath,
+            autorun: true,
+            autoReload: true,
+            recompileMode: 'delayed',
+            recompileDelay: 300,
+          }}
+        >
+          <SandpackLayout>
+            <SandpackCodeEditor
+              showTabs
+              showLineNumbers
+              showInlineErrors
+              wrapContent
+            />
+            <SandpackPreview
+              showOpenInCodeSandbox={false}
+              showRefreshButton
+            />
+          </SandpackLayout>
+        </SandpackProvider>
+      </SandpackErrorBoundary>
     </div>
   )
 }

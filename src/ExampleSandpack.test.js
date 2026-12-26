@@ -8,6 +8,7 @@ import { createServer } from 'vite'
 let server
 let DefaultSelect
 let ChipSelect
+let SandpackErrorBoundary
 let defaultSelectRaw
 let chipSelectRaw
 let labelsRaw
@@ -24,6 +25,9 @@ before(async () => {
   ))
   ;({ default: ChipSelect } = await server.ssrLoadModule(
     '/src/examples/ChipSelect.jsx',
+  ))
+  ;({ SandpackErrorBoundary } = await server.ssrLoadModule(
+    '/src/ExampleSandpack.jsx',
   ))
   ;({ default: defaultSelectRaw } = await server.ssrLoadModule(
     '/src/examples/DefaultSelectExample.jsx?raw',
@@ -101,5 +105,33 @@ describe('Sandpack source code integration', () => {
     assert.ok(sandpackHtml.includes('chips-select'))
     assert.ok(sandpackHtml.includes('renderValue'))
     assert.ok(!sandpackHtml.includes('default-select'))
+  })
+
+  test('SandpackErrorBoundary renders children normally and an alert on error', () => {
+    const childHtml = renderToStaticMarkup(
+      createElement(
+        SandpackErrorBoundary,
+        null,
+        createElement('div', null, 'Sandpack content'),
+      ),
+    )
+    assert.equal(childHtml, '<div>Sandpack content</div>')
+
+    assert.deepEqual(
+      SandpackErrorBoundary.getDerivedStateFromError(new Error('Boom')),
+      { hasError: true },
+    )
+
+    const boundary = new SandpackErrorBoundary({
+      children: createElement('div', null, 'Sandpack content'),
+    })
+    boundary.state = SandpackErrorBoundary.getDerivedStateFromError(
+      new Error('Boom'),
+    )
+    const fallbackHtml = renderToStaticMarkup(boundary.render())
+    assert.match(
+      fallbackHtml,
+      /<p[^>]*class="sandpack-error"[^>]*role="alert"[^>]*>[\s\S]*could not be loaded[\s\S]*<\/p>/,
+    )
   })
 })

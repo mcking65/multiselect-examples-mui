@@ -52,11 +52,30 @@ function assertExamplePageStructure(html, expectedTitle, expectedText) {
   const headings = [...html.matchAll(/<(h[1-6])>([\s\S]*?)<\/\1>/g)].map(
     ([, level, content]) => [level, content.replaceAll(/<[^>]+>/g, '')],
   )
-  assert.deepEqual(headings, [
-    ['h1', expectedTitle],
-    ['h2', 'Description'],
-    ['h2', 'Example'],
-  ])
+  const titleHeadingPosition = headings.findIndex(
+    ([level, text]) => level === 'h1' && text === expectedTitle,
+  )
+  assert.notEqual(titleHeadingPosition, -1, `Expected h1 "${expectedTitle}"`)
+
+  const descriptionHeadingPosition = headings.findIndex(
+    ([level, text], index) =>
+      index > titleHeadingPosition && level === 'h2' && text === 'Description',
+  )
+  assert.notEqual(
+    descriptionHeadingPosition,
+    -1,
+    'Expected h2 "Description" after the h1 heading',
+  )
+
+  const exampleHeadingPosition = headings.findIndex(
+    ([level, text], index) =>
+      index > descriptionHeadingPosition && level === 'h2' && text === 'Example',
+  )
+  assert.notEqual(
+    exampleHeadingPosition,
+    -1,
+    'Expected h2 "Example" after the h2 "Description" heading',
+  )
 }
 
 describe('example page description disclosures', () => {

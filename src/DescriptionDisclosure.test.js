@@ -32,15 +32,26 @@ after(async () => {
 
 function assertExamplePageStructure(html, expectedTitle, expectedText) {
   assert.match(html, new RegExp(`<h1>${expectedTitle}</h1>`))
+  const disclosureMatch = html.match(
+    /<h2><button[^>]*type="button"[^>]*aria-expanded="false"[^>]*aria-controls="description"[^>]*>Description<\/button><\/h2><div id="description"[^>]*hidden=""[^>]*>[\s\S]*?<\/div>(<h2>([\s\S]*?)<\/h2>)/,
+  )
+  assert.ok(
+    disclosureMatch,
+    'Expected collapsed Description disclosure immediately followed by an h2',
+  )
   assert.match(
-    html,
-    /<h2><button[^>]*type="button"[^>]*aria-expanded="false"[^>]*aria-controls="description"[^>]*>Description<\/button><\/h2><div id="description"[^>]*hidden=""[^>]*>[\s\S]*?<\/div><h2>Example<\/h2>/,
+    disclosureMatch[2].replaceAll(/<[^>]+>/g, ''),
+    /\bexample\b/i,
+    'Expected h2 following Description to include the word "example"',
   )
   assert.ok(html.includes(expectedText))
 
   const descriptionButtonIndex = html.indexOf('aria-controls="description"')
-  const descriptionEndIndex = html.indexOf('</div><h2>Example</h2>')
-  const exampleHeadingIndex = html.indexOf('<h2>Example</h2>')
+  const exampleHeadingIndex =
+    disclosureMatch.index +
+    disclosureMatch[0].length -
+    disclosureMatch[1].length
+  const descriptionEndIndex = exampleHeadingIndex - '</div>'.length
   const selectControlIndex = html.indexOf('select-control')
 
   assert.ok(descriptionButtonIndex !== -1)
@@ -69,12 +80,14 @@ function assertExamplePageStructure(html, expectedTitle, expectedText) {
 
   const exampleHeadingPosition = headings.findIndex(
     ([level, text], index) =>
-      index > descriptionHeadingPosition && level === 'h2' && text === 'Example',
+      index > descriptionHeadingPosition &&
+      level === 'h2' &&
+      /\bexample\b/i.test(text),
   )
   assert.notEqual(
     exampleHeadingPosition,
     -1,
-    'Expected h2 "Example" after the h2 "Description" heading',
+    'Expected h2 containing "example" after the h2 "Description" heading',
   )
 
   const sourceCodeHeadingPosition = headings.findIndex(
@@ -97,7 +110,7 @@ describe('example page description disclosures', () => {
     assertExamplePageStructure(
       html,
       'Default MUI Multiple Select',
-      'This example uses MUI&#x27;s standard multiple Select and its default comma-separated rendering of selected values.',
+      'default MUI comma-separated rendering of selected options',
     )
   })
 
@@ -106,7 +119,7 @@ describe('example page description disclosures', () => {
     assertExamplePageStructure(
       html,
       'Customized MUI Multiple Select with Chips',
-      'This example uses MUI&#x27;s multiple Select with renderValue to display each selected value in a separate Chip.',
+      'chips with MUI renderValue',
     )
   })
 

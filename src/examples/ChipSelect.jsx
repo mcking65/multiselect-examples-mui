@@ -20,11 +20,21 @@ export default function ChipSelect() {
         <h1>Customized MUI Multiple Select with Chips</h1>
         <DescriptionDisclosure>
           <p>
-            This example uses MUI&apos;s multiple Select with renderValue to
-            display each selected value in a separate Chip.
+            The following  example of an issue label picker is a Material UI multiple select component that customizes rendering of the value as
+            <a href="https://mui.com/material-ui/react-select/#chip">
+            chips with MUI renderValue
+            </a>.
+            Like in the
+            <a href={getAppUrl('default')}>example that uses the default rendering</a>,
+            multiple selected options are presented to AT users as a single value string.
+            However, in this example where each selected option is a visually distinct chip, the options within the value string exposed to AT are separated by space  characters instead of commas.
+            Consequently, it is not possible for screen reader users to discern the value of the select without expanding it and reading through all available options.
+          </p>
+          <p>
+            The labels shown in the picker have ben chosen to serve as a realistic collection of options where the options vary both in number of words and in the amount and types of punctuation they include.
           </p>
         </DescriptionDisclosure>
-        <h2>Example</h2>
+        <h2>Example issue label picker with chips</h2>
         <ChipSelectExample />
         <h2>Source code</h2>
         <ExampleSandpack

@@ -20,11 +20,15 @@ export default function DefaultSelect() {
         <h1>Default MUI Multiple Select</h1>
         <DescriptionDisclosure>
           <p>
-            This example uses MUI&apos;s standard multiple Select and its
-            default comma-separated rendering of selected values.
+            The following  example of an issue label picker is a Material UI multiple select component that implements the
+            <a href="https://mui.com/material-ui/react-select/#default">
+            default MUI comma-separated rendering of selected options
+            </a>.
+            The labels shown in the picker have ben chosen to serve as a realistic collection of options where the options vary both in number of words and in the amount and types of punctuation they include.
+            Such variability in options creates accessibility barriers when multiple options are presented together in a single value string as is the case with the below example.
           </p>
         </DescriptionDisclosure>
-        <h2>Example</h2>
+        <h2>Example Issue Label Picker</h2>
         <DefaultSelectExample />
         <h2>Source code</h2>
         <ExampleSandpack

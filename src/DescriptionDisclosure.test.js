@@ -7,6 +7,8 @@ import { createServer } from 'vite'
 let server
 let DefaultSelect
 let ChipSelect
+let ExamplePage
+let examples
 let DescriptionDisclosure
 
 before(async () => {
@@ -21,6 +23,10 @@ before(async () => {
   ;({ default: ChipSelect } = await server.ssrLoadModule(
     '/src/examples/ChipSelect.jsx',
   ))
+  ;({ default: ExamplePage } = await server.ssrLoadModule(
+    '/src/examples/ExamplePage.jsx',
+  ))
+  ;({ examples } = await server.ssrLoadModule('/src/examples/examples.js'))
   ;({ default: DescriptionDisclosure } = await server.ssrLoadModule(
     '/src/DescriptionDisclosure.jsx',
   ))
@@ -104,13 +110,22 @@ function assertExamplePageStructure(html, expectedTitle, expectedText) {
   assert.ok(selectControlIndex < sourceCodeHeadingIndex)
 }
 
+const expectedDescriptionSnippets = {
+  default: 'default MUI comma-separated rendering of selected options',
+  default2: 'given name first',
+  default3: 'family name first, with a comma separating the family name',
+  chips: 'chips with MUI renderValue',
+  chips2: 'given name first',
+  chips3: 'family name first, with a comma separating the family name',
+}
+
 describe('example page description disclosures', () => {
   test('DefaultSelect renders collapsed description before Example heading', () => {
     const html = renderToStaticMarkup(createElement(DefaultSelect))
     assertExamplePageStructure(
       html,
-      'Default MUI Multiple Select',
-      'default MUI comma-separated rendering of selected options',
+      'Default 1: MUI Multiple Select',
+      expectedDescriptionSnippets.default,
     )
   })
 
@@ -118,10 +133,22 @@ describe('example page description disclosures', () => {
     const html = renderToStaticMarkup(createElement(ChipSelect))
     assertExamplePageStructure(
       html,
-      'Customized MUI Multiple Select with Chips',
-      'chips with MUI renderValue',
+      'Chips 1: Customized MUI Multiple Select with Chips',
+      expectedDescriptionSnippets.chips,
     )
   })
+
+  for (const id of ['default2', 'default3', 'chips2', 'chips3']) {
+    test(`${id} renders collapsed description before Example heading`, () => {
+      const example = examples.find((item) => item.id === id)
+      const html = renderToStaticMarkup(createElement(ExamplePage, { example }))
+      assertExamplePageStructure(
+        html,
+        example.title,
+        expectedDescriptionSnippets[id],
+      )
+    })
+  }
 
   test('DescriptionDisclosure links aria-controls to a custom id', () => {
     const html = renderToStaticMarkup(

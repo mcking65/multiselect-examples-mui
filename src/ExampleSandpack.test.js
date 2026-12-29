@@ -8,6 +8,8 @@ import { createServer } from 'vite'
 let server
 let DefaultSelect
 let ChipSelect
+let ExamplePage
+let examples
 let SandpackErrorBoundary
 let defaultSelectRaw
 let chipSelectRaw
@@ -26,6 +28,10 @@ before(async () => {
   ;({ default: ChipSelect } = await server.ssrLoadModule(
     '/src/examples/ChipSelect.jsx',
   ))
+  ;({ default: ExamplePage } = await server.ssrLoadModule(
+    '/src/examples/ExamplePage.jsx',
+  ))
+  ;({ examples } = await server.ssrLoadModule('/src/examples/examples.js'))
   ;({ SandpackErrorBoundary } = await server.ssrLoadModule(
     '/src/ExampleSandpack.jsx',
   ))
@@ -82,8 +88,8 @@ describe('Sandpack source code integration', () => {
     assert.match(sandpackHtml, /title="\/styles\.css"/)
     assert.match(sandpackHtml, /<iframe[^>]*title="Sandpack Preview"/)
     assert.ok(sandpackHtml.includes('DefaultSelectExample'))
-    assert.ok(sandpackHtml.includes('default-select'))
-    assert.ok(!sandpackHtml.includes('chips-select'))
+    assert.ok(sandpackHtml.includes('Issue labels'))
+    assert.ok(!sandpackHtml.includes('ChipSelectExample'))
   })
 
   test('ChipSelect embeds its own source code editor and preview', () => {
@@ -102,10 +108,37 @@ describe('Sandpack source code integration', () => {
     assert.match(sandpackHtml, /title="\/styles\.css"/)
     assert.match(sandpackHtml, /<iframe[^>]*title="Sandpack Preview"/)
     assert.ok(sandpackHtml.includes('ChipSelectExample'))
-    assert.ok(sandpackHtml.includes('chips-select'))
+    assert.ok(sandpackHtml.includes('Issue labels'))
     assert.ok(sandpackHtml.includes('renderValue'))
-    assert.ok(!sandpackHtml.includes('default-select'))
+    assert.ok(!sandpackHtml.includes('DefaultSelectExample'))
   })
+
+  for (const id of ['default2', 'default3', 'chips2', 'chips3']) {
+    test(`${id} opens Sandpack on App.js configured for that example`, () => {
+      const example = examples.find((item) => item.id === id)
+      const html = renderToStaticMarkup(createElement(ExamplePage, { example }))
+      const sandpackStart = html.indexOf('<h2>Source code</h2>')
+      assert.notEqual(sandpackStart, -1)
+
+      const sandpackHtml = html.slice(sandpackStart)
+      const expectedComponent =
+        example.variant === 'chips'
+          ? 'ChipSelectExample'
+          : 'DefaultSelectExample'
+      const expectedFile = `/examples/${expectedComponent}.jsx`
+
+      assert.match(sandpackHtml, /aria-label="Code Editor for App\.js"/)
+      assert.match(sandpackHtml, /title="\/App\.js"/)
+      assert.ok(sandpackHtml.includes(`title="${expectedFile}"`))
+      assert.match(sandpackHtml, /title="\/data\/labels\.js"/)
+      assert.match(sandpackHtml, /title="\/styles\.css"/)
+      assert.match(sandpackHtml, /<iframe[^>]*title="Sandpack Preview"/)
+      assert.ok(sandpackHtml.includes(expectedComponent))
+      assert.ok(sandpackHtml.includes(example.optionsKey))
+      assert.ok(sandpackHtml.includes(`&quot;${example.label}&quot;`))
+      assert.ok(sandpackHtml.includes(`&quot;${example.id}&quot;`))
+    })
+  }
 
   test('SandpackErrorBoundary renders children normally and an alert on error', () => {
     const childHtml = renderToStaticMarkup(

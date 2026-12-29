@@ -1,5 +1,5 @@
-import ChipSelect from './examples/ChipSelect.jsx'
-import DefaultSelect from './examples/DefaultSelect.jsx'
+import ExamplePage from './examples/ExamplePage.jsx'
+import { examples, getExampleById } from './examples/examples.js'
 import { getAppUrl } from './navigation.js'
 
 function IndexPage() {
@@ -11,24 +11,21 @@ function IndexPage() {
         multi-select controls.
       </p>
       <ul>
-        <li>
-          <a href={getAppUrl('default')}>Default MUI multiple Select</a>
-        </li>
-        <li>
-          <a href={getAppUrl('chips')}>
-            Customized MUI multiple Select with Chips
-          </a>
-        </li>
+        {examples.map((example) => (
+          <li key={example.id}>
+            <a href={getAppUrl(example.id)}>{example.indexLabel}</a>
+          </li>
+        ))}
       </ul>
     </main>
   )
 }
 
 function App() {
-  const example = new URLSearchParams(window.location.search).get('example')
+  const exampleId = new URLSearchParams(window.location.search).get('example')
+  const example = getExampleById(exampleId)
 
-  if (example === 'default') return <DefaultSelect />
-  if (example === 'chips') return <ChipSelect />
+  if (example) return <ExamplePage example={example} />
   return <IndexPage />
 }
 

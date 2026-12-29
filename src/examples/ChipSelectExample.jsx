@@ -5,14 +5,15 @@ import FormControl from '@mui/material/FormControl'
 import InputLabel from '@mui/material/InputLabel'
 import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
-import { issueLabels } from '../data/labels.js'
+import { initialIssueLabels, issueLabels } from '../data/labels.js'
 
 export default function ChipSelectExample({
   idPrefix = 'chips',
   label = 'Issue labels',
   options = issueLabels,
+  initialSelected = initialIssueLabels,
 }) {
-  const [selected, setSelected] = useState(options)
+  const [selected, setSelected] = useState(initialSelected)
   const labelId = `${idPrefix}-label`
   const selectId = `${idPrefix}-select`
 

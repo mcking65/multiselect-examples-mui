@@ -6,8 +6,13 @@ browser engineers, accessibility engineers, component library developers, and
 ARIA Working Group participants distinguish behavior provided by MUI from
 behavior introduced by an example author.
 
-The five labels used in both examples come from Microsoft React Native Windows
-issue 9391: https://github.com/microsoft/react-native-windows/issues/9391
+The five initially selected issue labels in Default 1 and Chips 1 come from
+Microsoft React Native Windows issue 9391:
+https://github.com/microsoft/react-native-windows/issues/9391
+
+The 15 additional issue labels come from the Microsoft React Native Windows
+repository labels page:
+https://github.com/microsoft/react-native-windows/labels
 
 ## Technology versions
 
@@ -78,41 +83,69 @@ Git-based continuous deployment.
 
 ## Examples
 
-The root URL is an index that links to both examples. Examples are selected
+The root URL is an index that links to all six examples. Examples are selected
 with query parameters, so no server-side routing is required.
 
-### Default MUI multiple Select
+Each example uses a standard MUI `multiple` `Select` (`DefaultSelectExample`
+with default comma-separated rendering, or `ChipSelectExample` with
+`renderValue` rendering MUI `Chip` elements). Selected values are initialized in
+the same relative order as the available options, distributing selected items
+throughout the expanded list.
 
-- URL: `/?example=default`
-- Source: `src/examples/DefaultSelect.jsx`
-- Uses MUI's standard `multiple` `Select` without `renderValue` or custom
-  accessibility attributes. Collapsed selected values use MUI's default
-  comma-separated presentation.
+### Default 1 and Chips 1 (Issue labels)
 
-### Customized MUI multiple Select
+- URLs: `/?example=default` (Default 1) and `/?example=chips` (Chips 1)
+- 20 available labels from Microsoft React Native Windows, sorted
+  alphabetically ignoring case.
+- Initially selected (5 labels, in their relative order within the list):
+  1. API: Completion
+  2. Area: Accessibility
+  3. enhancement
+  4. Integration Follow-up
+  5. Recommend: Not Planned
+- Default 1 displays:
+  `API: Completion, Area: Accessibility, enhancement, Integration Follow-up, Recommend: Not Planned`
+- Chips 1 displays five chips in that same order.
 
-- URL: `/?example=chips`
-- Source: `src/examples/ChipSelect.jsx`
-- Uses MUI's `multiple` `Select` with `renderValue` to display each selected
-  value as a MUI `Chip`. Chips are separated only by CSS spacing and have no
-  delete controls or custom accessibility behavior.
+### Default 2 and Chips 2 (People, given name first)
 
-All five labels are initially selected:
+- URLs: `/?example=default2` (Default 2) and `/?example=chips2` (Chips 2)
+- 15 available options ordered alphabetically by cartoon show (*The
+  Flintstones*, *The Jetsons*, *Huckleberry Hound*, *Quick Draw McGraw*,
+  *Snagglepuss*, *Yogi Bear*) and then alphabetically by given name (or full
+  name for single-word names).
+- Initially selected (3 options, in their relative order within the list):
+  1. Barney Rubble
+  2. Fred Flintstone
+  3. George Slate
+- Default 2 displays: `Barney Rubble, Fred Flintstone, George Slate`
+- Chips 2 displays three chips in that same order.
 
-1. API: Completion
-2. Area: Accessibility
-3. Integration Follow-up
-4. Recommend: Not Planned
-5. enhancement
+### Default 3 and Chips 3 (People, family name first)
 
-Shared label data is defined in `src/data/labels.js`.
+- URLs: `/?example=default3` (Default 3) and `/?example=chips3` (Chips 3)
+- Same 15 characters in the same order as Default 2 and Chips 2, formatted
+  family name first with a comma separating the family name from the given name
+  (single-word names `Astro` and `Snagglepuss` have no comma).
+- Initially selected (3 options, in their relative order within the list):
+  1. Rubble, Barney
+  2. Flintstone, Fred
+  3. Slate, George
+- Default 3 intentionally displays the ambiguous comma-separated string:
+  `Rubble, Barney, Flintstone, Fred, Slate, George`
+- Chips 3 displays three distinct chips, each containing the full name
+  including its comma.
+
+Shared option and initial-selection data is defined in `src/data/labels.js`.
+Example metadata is configured in `src/examples/examples.js`, and each example
+page embeds its source code and live preview via Sandpack.
 
 ## Adding another example
 
-1. Add a React component under `src/examples/`.
-2. Import and route it from `App.jsx` using a new query parameter value.
-3. Add a link to the component on `IndexPage`.
-4. Add the example's URL and description to this README.
+1. Add option data (if needed) to `src/data/labels.js`.
+2. Add the example configuration to `src/examples/examples.js` and its
+   description to `src/examples/ExamplePage.jsx`.
+3. Add the example's URL and description to this README.
 
 Keep the example component independent so each example can remain shareable
 and easy to copy into CodePen.

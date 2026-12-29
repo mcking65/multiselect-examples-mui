@@ -1,4 +1,7 @@
 import {
+  initialIssueLabels,
+  initialPeopleFamilyNameFirst,
+  initialPeopleGivenNameFirst,
   issueLabels,
   peopleFamilyNameFirst,
   peopleGivenNameFirst,
@@ -16,6 +19,8 @@ export const examples = [
     label: 'Issue labels',
     optionsKey: 'issueLabels',
     options: issueLabels,
+    initialSelectedKey: 'initialIssueLabels',
+    initialSelected: initialIssueLabels,
     isOriginal: true,
   },
   {
@@ -29,6 +34,8 @@ export const examples = [
     label: 'People',
     optionsKey: 'peopleGivenNameFirst',
     options: peopleGivenNameFirst,
+    initialSelectedKey: 'initialPeopleGivenNameFirst',
+    initialSelected: initialPeopleGivenNameFirst,
   },
   {
     id: 'default3',
@@ -41,6 +48,8 @@ export const examples = [
     label: 'People',
     optionsKey: 'peopleFamilyNameFirst',
     options: peopleFamilyNameFirst,
+    initialSelectedKey: 'initialPeopleFamilyNameFirst',
+    initialSelected: initialPeopleFamilyNameFirst,
   },
   {
     id: 'chips',
@@ -53,6 +62,8 @@ export const examples = [
     label: 'Issue labels',
     optionsKey: 'issueLabels',
     options: issueLabels,
+    initialSelectedKey: 'initialIssueLabels',
+    initialSelected: initialIssueLabels,
     isOriginal: true,
   },
   {
@@ -66,6 +77,8 @@ export const examples = [
     label: 'People',
     optionsKey: 'peopleGivenNameFirst',
     options: peopleGivenNameFirst,
+    initialSelectedKey: 'initialPeopleGivenNameFirst',
+    initialSelected: initialPeopleGivenNameFirst,
   },
   {
     id: 'chips3',
@@ -78,6 +91,8 @@ export const examples = [
     label: 'People',
     optionsKey: 'peopleFamilyNameFirst',
     options: peopleFamilyNameFirst,
+    initialSelectedKey: 'initialPeopleFamilyNameFirst',
+    initialSelected: initialPeopleFamilyNameFirst,
   },
 ]
 
@@ -116,7 +131,7 @@ export default function App() {
   }
 
   return `import ${componentName} from '.${filePath}'
-import { ${example.optionsKey} } from './data/labels.js'
+import { ${example.initialSelectedKey}, ${example.optionsKey} } from './data/labels.js'
 
 export default function App() {
   return (
@@ -125,6 +140,7 @@ export default function App() {
         idPrefix="${example.id}"
         label="${example.label}"
         options={${example.optionsKey}}
+        initialSelected={${example.initialSelectedKey}}
       />
     </div>
   )

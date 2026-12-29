@@ -142,88 +142,30 @@ page embeds its source code and live preview via Sandpack.
 
 ## Adding another example
 
-1. Add option data (if needed) to `src/data/labels.js`.
-2. Add the example configuration to `src/examples/examples.js` and its
-   description to `src/examples/ExamplePage.jsx`.
-3. Add the example's URL and description to this README.
+1. Export the available option list and initial selection array from
+   `src/data/labels.js` (if reusing existing arrays, skip this step).
+2. Add an entry to `examples` in `src/examples/examples.js` with `id`, `name`,
+   `variant` (`'default'` or `'chips'`), `indexLabel`, `title`,
+   `documentTitle`, `exampleHeading`, `label`, `optionsKey`, `options`,
+   `initialSelectedKey`, and `initialSelected`.
+3. Add a matching case in `ExampleDescription` inside
+   `src/examples/ExamplePage.jsx`.
+4. If introducing a new rendering variant beyond
+   `src/examples/DefaultSelectExample.jsx` and
+   `src/examples/ChipSelectExample.jsx`, create a standalone component under
+   `src/examples/` and wire it into `getExampleComponentInfo` and
+   `buildExampleAppCode` in `src/examples/examples.js` and into
+   `src/examples/ExamplePage.jsx` (importing it both as a component and with
+   `?raw` so `ExampleSandpack` stays in sync with the source file).
+5. Add or update tests and document the new example in this README.
 
-Keep the example component independent so each example can remain shareable
-and easy to copy into CodePen.
+Routing in `src/App.jsx`, the index page list, per-page navigation, and the
+embedded Sandpack editor and live preview (`src/ExampleSandpack.jsx`) all
+update automatically from `src/examples/examples.js`.
 
-## CodePen
-
-To reproduce an example in CodePen:
-
-1. Use the React and ReactDOM JavaScript preprocessor settings.
-2. Include MUI and Emotion packages as ESM imports or use them in a hosted
-   React/Material UI CodePen setup.
-3. Copy the shared labels from `src/data/labels.js`.
-4. Copy the contents of the selected example component.
-5. Add the following CSS to the CodePen CSS panel:
-
-```css
-:root {
-  font-family: Arial, Helvetica, sans-serif;
-  color: #1f2933;
-  background: #ffffff;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-.page {
-  width: 760px;
-  max-width: calc(100% - 40px);
-  margin: 48px auto;
-}
-
-h1 {
-  margin: 0 0 16px;
-  font-size: 32px;
-  line-height: 1.2;
-}
-
-.example-navigation {
-  display: flex;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.description,
-.page > p {
-  margin: 0 0 24px;
-  line-height: 1.5;
-}
-
-.select-control {
-  width: 100%;
-}
-
-.chip-values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-```
-
-6. Render the example component as the React root, or replace its imports of
-   `issueLabels` with the label array shown above.
-
-The default example needs the complete page and select CSS above but does not
-need `.chip-values`. The chips example requires all of the CSS, particularly
-`.chip-values`, to separate each MUI Chip by CSS spacing.
-
-The example should remain free of custom ARIA attributes and other
-accessibility workarounds.
+Keep standalone example components independent of page chrome and free of
+custom ARIA attributes and other accessibility workarounds so they work cleanly
+both on the example page and inside Sandpack.
 
 ## MUI documentation
 

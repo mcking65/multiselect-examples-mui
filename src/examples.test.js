@@ -406,7 +406,7 @@ describe('six multiselect examples', () => {
     assert.deepEqual(getChipLabels(pageHtml), expectedInitialFamilyNameFirst)
   })
 
-  test('newly added options start unselected and can be selected and deselected', () => {
+  test('newly added options can be included in and excluded from the initial selection', () => {
     const cases = [
       {
         Component: DefaultSelectExample,

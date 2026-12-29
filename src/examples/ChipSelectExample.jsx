@@ -7,18 +7,24 @@ import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 import { issueLabels } from '../data/labels.js'
 
-export default function ChipSelectExample() {
-  const [selected, setSelected] = useState(issueLabels)
+export default function ChipSelectExample({
+  idPrefix = 'chips',
+  label = 'Issue labels',
+  options = issueLabels,
+}) {
+  const [selected, setSelected] = useState(options)
+  const labelId = `${idPrefix}-label`
+  const selectId = `${idPrefix}-select`
 
   return (
     <FormControl className="select-control">
-      <InputLabel id="chips-label">Issue labels</InputLabel>
+      <InputLabel id={labelId}>{label}</InputLabel>
       <Select
-        labelId="chips-label"
-        id="chips-select"
+        labelId={labelId}
+        id={selectId}
         multiple
         value={selected}
-        label="Issue labels"
+        label={label}
         onChange={(event) => setSelected(event.target.value)}
         renderValue={(values) => (
           <Box className="chip-values">
@@ -28,9 +34,9 @@ export default function ChipSelectExample() {
           </Box>
         )}
       >
-        {issueLabels.map((label) => (
-          <MenuItem key={label} value={label}>
-            {label}
+        {options.map((option) => (
+          <MenuItem key={option} value={option}>
+            {option}
           </MenuItem>
         ))}
       </Select>

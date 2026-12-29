@@ -5,3 +5,15 @@ export const issueLabels = [
   'Recommend: Not Planned',
   'enhancement',
 ]
+
+export const peopleGivenNameFirst = [
+  'Fred Flintstone',
+  'Barney Rubble',
+  'George Slate',
+]
+
+export const peopleFamilyNameFirst = [
+  'Flintstone, Fred',
+  'Rubble, Barney',
+  'Slate, George',
+]

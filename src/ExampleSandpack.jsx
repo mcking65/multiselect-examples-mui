@@ -49,10 +49,16 @@ body {
 }
 `
 
-export default function ExampleSandpack({ filePath, sourceCode }) {
-  const files = {
-    '/App.js': {
-      code: `import Example from '.${filePath}'
+export default function ExampleSandpack({
+  filePath,
+  sourceCode,
+  appCode,
+  activeFile = filePath,
+  showAppFile = false,
+}) {
+  const resolvedAppCode =
+    appCode ??
+    `import Example from '.${filePath}'
 
 export default function App() {
   return (
@@ -61,12 +67,16 @@ export default function App() {
     </div>
   )
 }
-`,
-      hidden: true,
+`
+  const files = {
+    '/App.js': {
+      code: resolvedAppCode,
+      hidden: !showAppFile,
+      ...(activeFile === '/App.js' ? { active: true } : {}),
     },
     [filePath]: {
       code: sourceCode,
-      active: true,
+      ...(activeFile === filePath ? { active: true } : {}),
     },
     '/data/labels.js': {
       code: labelsSource,
@@ -75,6 +85,9 @@ export default function App() {
       code: sandpackStyles,
     },
   }
+  const visibleFiles = showAppFile
+    ? ['/App.js', filePath, '/data/labels.js', '/styles.css']
+    : [filePath, '/data/labels.js', '/styles.css']
 
   return (
     <div className="sandpack-section">
@@ -85,8 +98,8 @@ export default function App() {
           files={files}
           customSetup={{ dependencies: sandpackDependencies }}
           options={{
-            visibleFiles: [filePath, '/data/labels.js', '/styles.css'],
-            activeFile: filePath,
+            visibleFiles,
+            activeFile,
             autorun: true,
             autoReload: true,
             recompileMode: 'delayed',

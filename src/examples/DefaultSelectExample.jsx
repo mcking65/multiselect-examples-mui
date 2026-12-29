@@ -5,23 +5,29 @@ import MenuItem from '@mui/material/MenuItem'
 import Select from '@mui/material/Select'
 import { issueLabels } from '../data/labels.js'
 
-export default function DefaultSelectExample() {
-  const [selected, setSelected] = useState(issueLabels)
+export default function DefaultSelectExample({
+  idPrefix = 'default',
+  label = 'Issue labels',
+  options = issueLabels,
+}) {
+  const [selected, setSelected] = useState(options)
+  const labelId = `${idPrefix}-label`
+  const selectId = `${idPrefix}-select`
 
   return (
     <FormControl className="select-control">
-      <InputLabel id="default-label">Issue labels</InputLabel>
+      <InputLabel id={labelId}>{label}</InputLabel>
       <Select
-        labelId="default-label"
-        id="default-select"
+        labelId={labelId}
+        id={selectId}
         multiple
         value={selected}
-        label="Issue labels"
+        label={label}
         onChange={(event) => setSelected(event.target.value)}
       >
-        {issueLabels.map((label) => (
-          <MenuItem key={label} value={label}>
-            {label}
+        {options.map((option) => (
+          <MenuItem key={option} value={option}>
+            {option}
           </MenuItem>
         ))}
       </Select>
